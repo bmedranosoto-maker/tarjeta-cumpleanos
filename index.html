@@ -1,0 +1,527 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz cumpleaños, Danny!</title>
+
+    <style>
+        /* CONFIGURACIÓN GENERAL */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px;
+            font-family: Georgia, serif;
+            background: linear-gradient(135deg, #fff6ec, #fce4ec, #f8e9ff);
+            color: #76536a;
+            overflow-x: hidden;
+        }
+
+        /* FONDO DECORATIVO */
+
+        .fondo-decorativo span {
+            position: fixed;
+            font-size: 30px;
+            opacity: 0.45;
+            animation: flotar 5s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        .fondo-decorativo span:nth-child(1) {
+            top: 10%;
+            left: 10%;
+        }
+
+        .fondo-decorativo span:nth-child(2) {
+            top: 20%;
+            right: 12%;
+            animation-delay: 1s;
+        }
+
+        .fondo-decorativo span:nth-child(3) {
+            bottom: 15%;
+            left: 15%;
+            animation-delay: 2s;
+        }
+
+        .fondo-decorativo span:nth-child(4) {
+            bottom: 20%;
+            right: 10%;
+            animation-delay: 1.5s;
+        }
+
+        .fondo-decorativo span:nth-child(5) {
+            top: 50%;
+            left: 5%;
+            animation-delay: 2.5s;
+        }
+
+        .fondo-decorativo span:nth-child(6) {
+            top: 60%;
+            right: 5%;
+            animation-delay: 0.5s;
+        }
+
+        @keyframes flotar {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-20px) rotate(12deg);
+            }
+        }
+
+        /* CONTENEDOR PRINCIPAL */
+
+        .contenedor {
+            width: 100%;
+            max-width: 650px;
+            padding: 45px 30px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.82);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            border-radius: 28px;
+            box-shadow: 0 15px 50px rgba(140, 91, 120, 0.15);
+            position: relative;
+            z-index: 1;
+            animation: aparecer 1.2s ease;
+        }
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* TEXTOS */
+
+        .etiqueta {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            letter-spacing: 4px;
+            color: #b77a98;
+            margin-bottom: 20px;
+        }
+
+        .flores-superiores {
+            font-size: 65px;
+            margin-bottom: 10px;
+            animation: flotar 4s infinite ease-in-out;
+        }
+
+        h1 {
+            font-size: clamp(35px, 7vw, 55px);
+            color: #bd7193;
+            margin-bottom: 15px;
+        }
+
+        .subtitulo {
+            font-size: 17px;
+            line-height: 1.7;
+            color: #927589;
+        }
+
+        .separador {
+            color: #d8a5b9;
+            margin: 25px 0;
+            font-size: 20px;
+        }
+
+        /* SOBRE */
+
+        .sobre {
+            margin: 25px auto;
+            padding: 25px;
+            background: #fff7fa;
+            border: 1px dashed #e5afc5;
+            border-radius: 20px;
+            max-width: 420px;
+        }
+
+        .sobre-icono {
+            font-size: 65px;
+            margin-bottom: 12px;
+            animation: balanceo 2s infinite ease-in-out;
+        }
+
+        .sobre p {
+            font-size: 16px;
+            color: #99768a;
+        }
+
+        @keyframes balanceo {
+            0%, 100% {
+                transform: rotate(-5deg);
+            }
+
+            50% {
+                transform: rotate(5deg);
+            }
+        }
+
+        /* BOTÓN */
+
+        button {
+            padding: 16px 30px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #d78eac, #ba7ca2);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(183, 113, 147, 0.3);
+            transition: 0.3s ease;
+        }
+
+        button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(183, 113, 147, 0.4);
+        }
+
+        button:disabled {
+            cursor: default;
+            opacity: 0.85;
+        }
+
+        /* SORPRESA */
+
+        .sorpresa {
+            margin-top: 35px;
+            padding: 25px;
+            border-top: 1px solid #eed4df;
+            animation: aparecer 1.2s ease;
+        }
+
+        .oculto {
+            display: none;
+        }
+
+        .flores-grandes {
+            font-size: 85px;
+            margin-bottom: 20px;
+            animation: flotar 4s infinite ease-in-out;
+        }
+
+        h2 {
+            color: #bd7193;
+            font-size: 30px;
+            margin-bottom: 22px;
+        }
+
+        .mensaje {
+            font-size: 17px;
+            line-height: 1.9;
+            color: #80687b;
+            margin-bottom: 18px;
+        }
+
+        .frase {
+            background: #fff2f6;
+            padding: 20px;
+            border-radius: 15px;
+            color: #b16d8e;
+            font-style: italic;
+            line-height: 1.7;
+            margin: 25px 0;
+        }
+
+        .despedida {
+            font-size: 15px;
+            color: #9b7b8d;
+            margin-top: 25px;
+        }
+
+        .decoracion-final {
+            font-size: 25px;
+            margin-top: 25px;
+        }
+
+        /* MARCO DE LA FOTOGRAFÍA */
+
+        .marco-fotografia {
+            width: 85%;
+            max-width: 320px;
+            margin: 25px auto;
+            padding: 9px;
+            background: linear-gradient(135deg, #fff8ed, #f8dce8, #eee3fa);
+            border: 2px solid #ffffff;
+            border-radius: 18px;
+            box-shadow: 0 8px 22px rgba(150, 105, 130, 0.20);
+            position: relative;
+        }
+
+        .marco-fotografia::before,
+        .marco-fotografia::after {
+            content: "✿";
+            position: absolute;
+            color: #d99ab5;
+            font-size: 25px;
+        }
+
+        .marco-fotografia::before {
+            top: -15px;
+            left: -12px;
+        }
+
+        .marco-fotografia::after {
+            bottom: -15px;
+            right: -12px;
+        }
+
+        .marco-fotografia img {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: 390px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 2px solid #ffffff;
+        }
+
+        /* CONFETI */
+
+        .confeti {
+            position: fixed;
+            top: -30px;
+            z-index: 10;
+            pointer-events: none;
+            animation: caer linear forwards;
+        }
+
+        @keyframes caer {
+            to {
+                transform: translateY(110vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* PIE DE PÁGINA */
+
+        footer {
+            margin-top: 35px;
+            font-size: 12px;
+            color: #b49aaa;
+        }
+
+        /* CELULARES */
+
+        @media (max-width: 480px) {
+            .contenedor {
+                padding: 35px 20px;
+                border-radius: 22px;
+            }
+
+            h1 {
+                font-size: 37px;
+            }
+
+            h2 {
+                font-size: 25px;
+            }
+
+            .mensaje {
+                font-size: 15px;
+            }
+
+            .fondo-decorativo span {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="fondo-decorativo">
+        <span>✦</span>
+        <span>🌸</span>
+        <span>✧</span>
+        <span>🌷</span>
+        <span>✨</span>
+        <span>🌼</span>
+    </div>
+
+    <main class="contenedor">
+
+        <audio id="musica" preload="auto" loop>
+            <source src="https://raw.githubusercontent.com/bmedranosoto-maker/tarjeta-cumpleanos/main/assets/musica.mp3" type="audio/mpeg">
+        </audio>
+
+        <div class="etiqueta">✦ UN DÍA MUY ESPECIAL ✦</div>
+
+        <div class="flores-superiores">💐</div>
+
+        <h1>¡Feliz cumpleaños!</h1>
+
+        <p class="subtitulo">
+            Hoy es un día para celebrar a alguien maravilloso.
+        </p>
+
+        <div class="separador">✧ ───── ✧</div>
+
+        <div class="sobre" id="sobre">
+            <div class="sobre-icono">💌</div>
+            <p>Hay una pequeña sorpresa esperándote...</p>
+        </div>
+
+        <button id="botonSorpresa" onclick="mostrarSorpresa()">
+            Abrir mi sorpresa 🌷
+        </button>
+
+        <section id="sorpresa" class="sorpresa oculto">
+
+            <div class="flores-grandes">💐</div>
+
+            <h2>¡Feliz cumpleaños, Danny! 🥳🎂</h2>
+
+            <div class="marco-fotografia">
+                <img
+                    src="https://raw.githubusercontent.com/bmedranosoto-maker/tarjeta-cumpleanos/main/assets/WhatsApp%20Image%202026-11-27%20at%209.07.15%20AM.jpeg"
+                    alt="Un recuerdo especial de Danny"
+                >
+            </div>
+
+            <div class="carta">
+
+                <p class="mensaje">
+                    Espero que hoy tengas un día muy bonito,
+                    que puedas disfrutarlo mucho y que estés
+                    rodeada de personas que te quieren y te
+                    hagan sonreír.
+                </p>
+
+                <p class="mensaje">
+                    Quiero desearte que este nuevo año de vida
+                    venga lleno de alegrías, experiencias bonitas
+                    y muchas oportunidades para seguir creciendo,
+                    tanto en lo personal como en lo profesional.
+                </p>
+
+                <p class="mensaje">
+                    Recuerdo que me contaste que a veces el trabajo
+                    en Puerto te genera bastante ansiedad y que
+                    hay días que pueden ser muy exigentes. Espero
+                    que poco a poco encuentres más tranquilidad
+                    en medio de todas esas responsabilidades,
+                    que puedas disfrutar también de tus momentos
+                    libres y que nunca pierdas la motivación por
+                    aquello que te has propuesto.
+                </p>
+
+                <p class="mensaje">
+                    Estoy seguro de que llegarás a ser una
+                    excelente profesional. Se nota que tienes
+                    vocación y que te importa lo que haces.
+                    Ojalá todo el esfuerzo que vienes realizando
+                    tenga grandes frutos y puedas sentirte
+                    orgullosa de cada paso que das.
+                </p>
+
+                <p class="mensaje">
+                    Que se cumplan tus metas, que nunca te falten
+                    motivos para sonreír y que la vida te sorprenda
+                    con cosas muy bonitas. ¡Te mando un fuerte
+                    abrazo y mis mejores deseos en este día! 😊
+                </p>
+
+            </div>
+
+            <div class="decoracion-final">
+                🌷 ✨ 🌼 ✨ 🌷
+            </div>
+
+        </section>
+
+        <footer>
+            Hecho con dedicación para alguien especial.
+        </footer>
+
+    </main>
+
+    <script>
+        function mostrarSorpresa() {
+
+            const sorpresa = document.getElementById("sorpresa");
+            const boton = document.getElementById("botonSorpresa");
+            const sobre = document.getElementById("sobre");
+            const musica = document.getElementById("musica");
+
+            // Mostrar la dedicatoria
+            sorpresa.classList.remove("oculto");
+
+            // Cambiar el botón
+            boton.textContent = "¡Disfruta tu día! ✨";
+            boton.disabled = true;
+
+            // Ocultar el sobre
+            sobre.style.display = "none";
+
+            // Reproducir música
+            musica.volume = 0.45;
+
+            musica.play().catch(error => {
+                console.log("No se pudo reproducir el audio:", error);
+            });
+
+            // Lanzar confeti
+            lanzarConfeti();
+
+            // Desplazarse hacia la sorpresa
+            setTimeout(() => {
+                sorpresa.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+            }, 200);
+        }
+
+        function lanzarConfeti() {
+
+            const simbolos = ["🌸", "🌷", "✨", "🌼", "🎉", "⭐"];
+
+            for (let i = 0; i < 45; i++) {
+
+                const elemento = document.createElement("span");
+
+                elemento.classList.add("confeti");
+
+                elemento.textContent =
+                    simbolos[Math.floor(Math.random() * simbolos.length)];
+
+                elemento.style.left = Math.random() * 100 + "vw";
+
+                elemento.style.animationDuration =
+                    (3 + Math.random() * 4) + "s";
+
+                elemento.style.fontSize =
+                    (16 + Math.random() * 18) + "px";
+
+                document.body.appendChild(elemento);
+
+                setTimeout(() => {
+                    elemento.remove();
+                }, 7500);
+            }
+        }
+    </script>
+
+</body>
+</html>
